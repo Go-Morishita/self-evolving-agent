@@ -5,6 +5,7 @@
   "greeting": "こんにちは。この画面に並んでいるパネルは、私が自分で書いています。追加したいものや変えたいところを話しかけてください。",
   "panels": [
     { "id": "welcome", "title": "はじめに", "span": "full" },
+    { "id": "vocabularyQuiz", "title": "英単語クイズ", "span": "full" },
     { "id": "notepad", "title": "メモ", "span": "half" },
     { "id": "clock", "title": "時計", "span": "half" },
     { "id": "splitBill", "title": "割り勘計算", "span": "half" }
