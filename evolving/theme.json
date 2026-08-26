@@ -1,11 +1,11 @@
 {
-  "bg": "#0b0e14",
-  "surface": "#141922",
-  "border": "#242c3a",
-  "text": "#e6edf7",
-  "muted": "#8b97ab",
-  "accent": "#6ee7b7",
-  "accentText": "#062018",
+  "bg": "#17100c",
+  "surface": "#241812",
+  "border": "#3a281f",
+  "text": "#f7eadc",
+  "muted": "#b99f89",
+  "accent": "#f59e42",
+  "accentText": "#211006",
   "radius": "16px",
   "fontFamily": "sans"
 }
