@@ -1,0 +1,11 @@
+{
+  "bg": "#0b0e14",
+  "surface": "#141922",
+  "border": "#242c3a",
+  "text": "#e6edf7",
+  "muted": "#8b97ab",
+  "accent": "#6ee7b7",
+  "accentText": "#062018",
+  "radius": "16px",
+  "fontFamily": "sans"
+}
