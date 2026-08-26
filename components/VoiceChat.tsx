@@ -38,6 +38,7 @@ function getRecognitionCtor(): RecognitionCtor | null {
 type Trace = { kind: "status" | "tool" | "tool_result" | "blocked" | "error"; text: string; ok?: boolean };
 type Message = { id: string; role: "user" | "assistant"; content: string; traces: Trace[] };
 type Capabilities = { evolve: boolean; github: boolean; vercelApi: boolean; passcodeRequired: boolean };
+type VersionInfo = { env: string; capabilities: Capabilities };
 
 type AgentEvent =
   | { type: "status"; text: string }
@@ -81,6 +82,7 @@ export default function VoiceChat({ greeting }: { greeting: string }) {
   const [pending, setPending] = useState<Pending | null>(null);
   const [historyKey, setHistoryKey] = useState(0);
   const [caps, setCaps] = useState<Capabilities | null>(null);
+  const [env, setEnv] = useState<string>("");
   const [passcode, setPasscode] = useState("");
   const [voiceSupported, setVoiceSupported] = useState(true);
 
@@ -93,7 +95,10 @@ export default function VoiceChat({ greeting }: { greeting: string }) {
     setVoiceSupported(getRecognitionCtor() !== null);
     fetch("/api/version", { cache: "no-store" })
       .then((r) => r.json())
-      .then((d: { capabilities: Capabilities }) => setCaps(d.capabilities))
+      .then((d: VersionInfo) => {
+        setCaps(d.capabilities);
+        setEnv(d.env);
+      })
       .catch(() => undefined);
   }, []);
 
@@ -358,8 +363,14 @@ export default function VoiceChat({ greeting }: { greeting: string }) {
               aria-label="変更用の合言葉"
             />
           )}
-          {caps && !caps.evolve && <span className="badge">自己進化は停止中</span>}
-          {caps?.github === false && <span className="badge">ローカルモード</span>}
+          {caps && !caps.evolve && (
+            <span className="badge" title="GITHUB_TOKEN が未設定か EVOLVE_ENABLED=false です">
+              いまは会話と読み取りのみ
+            </span>
+          )}
+          {env === "development" && caps?.github === false && (
+            <span className="badge">ローカルモード（手元のファイルを直接編集）</span>
+          )}
           {!voiceSupported && <span className="badge">音声入力は Chrome / Safari で</span>}
         </div>
       </div>
