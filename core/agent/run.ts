@@ -13,6 +13,7 @@ import {
   EVOLVE_ENABLED,
   EVOLVE_PASSCODE,
   HAS_GITHUB,
+  IS_PRODUCTION,
   MAX_TOOL_ITERATIONS,
 } from "../config";
 import {
@@ -87,6 +88,14 @@ async function executeTool(
   emit({ type: "tool", name, detail: describeChanges(changes) });
 
   // --- 運用ガード ---
+  if (IS_PRODUCTION && !HAS_GITHUB) {
+    return {
+      result:
+        "この環境では GITHUB_TOKEN が設定されていないため、自分を書き換えられません。" +
+        "会話と、いまのコードを読むことはできると伝えてください。",
+      isError: true,
+    };
+  }
   if (!EVOLVE_ENABLED) {
     return {
       result: "自己進化は現在停止中です (EVOLVE_ENABLED=false)。会話のみ可能だと伝えてください。",

@@ -110,6 +110,31 @@ GitHub ではなく手元のファイルを直接書き換えます。`next dev`
 | `MAX_COMMITS_PER_HOUR` | 任意 | 既定 12 |
 | `AGENT_MODEL` / `AGENT_EFFORT` / `MODERATION_MODEL` | 任意 | 既定 `gpt-5.5` / `medium` / `gpt-5.4-mini` |
 
+#### 自己進化を有効にする（`GITHUB_TOKEN`）
+
+GitHub には PAT を発行する API が無いので、ここだけはブラウザでの操作が要ります。
+
+1. https://github.com/settings/personal-access-tokens/new を開く
+2. **Repository access** → `Only select repositories` → このリポジトリだけを選ぶ
+3. **Permissions** → `Repository permissions` → **Contents: Read and write**
+   （他は触らない。`Metadata: Read-only` は自動で付く）
+4. 発行されたトークンを Vercel に入れて再デプロイする
+
+```bash
+printf '%s' "<発行したトークン>" | vercel env add GITHUB_TOKEN production --force
+vercel --prod
+```
+
+これを設定するまでは、アプリは**会話と自分のコードを読むことだけ**ができる状態で動きます
+（`/api/version` の `capabilities.evolve` が `false` になり、UI にもその旨が出ます）。
+
+#### デプロイ進捗を詳細表示する（任意）
+
+```bash
+# https://vercel.com/account/tokens で発行
+printf '%s' "<Vercel トークン>" | vercel env add VERCEL_API_TOKEN production --force
+```
+
 `VERCEL_API_TOKEN` が無くても「反映されたか」は分かります。
 クライアントが `/api/version` の返す `VERCEL_GIT_COMMIT_SHA` を監視していて、
 自分がコミットした SHA に変われば反映完了と判定するためです。
